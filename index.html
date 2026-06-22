@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Present Perfect Crossword Challenge</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e40af,#3b82f6);
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+h1{
+text-align:center;
+color:#facc15;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+margin-bottom:20px;
+color:#dbeafe;
+}
+
+.top{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+
+.card{
+background:rgba(255,255,255,.15);
+padding:15px;
+border-radius:15px;
+text-align:center;
+min-width:180px;
+}
+
+.score{
+font-size:24px;
+font-weight:bold;
+color:#facc15;
+}
+
+.game{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.clues{
+background:rgba(255,255,255,.1);
+padding:20px;
+border-radius:15px;
+}
+
+.clues h2{
+color:#facc15;
+margin-bottom:10px;
+}
+
+.clues li{
+margin-bottom:10px;
+}
+
+.words{
+background:rgba(255,255,255,.1);
+padding:20px;
+border-radius:15px;
+}
+
+.wordRow{
+display:flex;
+align-items:center;
+margin-bottom:15px;
+gap:10px;
+}
+
+.wordRow label{
+width:30px;
+font-weight:bold;
+color:#facc15;
+}
+
+.wordRow input{
+padding:10px;
+width:220px;
+font-size:18px;
+border:none;
+border-radius:10px;
+text-transform:uppercase;
+}
+
+button{
+display:block;
+margin:20px auto;
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:12px;
+background:#facc15;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#fde047;
+}
+
+.result{
+text-align:center;
+font-size:22px;
+margin-top:20px;
+color:#fde68a;
+}
+
+.correct{
+color:#86efac;
+font-weight:bold;
+}
+
+.incorrect{
+color:#fca5a5;
+font-weight:bold;
+}
+
+.footer{
+margin-top:20px;
+text-align:center;
+color:#cbd5e1;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎓 PRESENT PERFECT CROSSWORD CHALLENGE</h1>
+<p class="subtitle">Complete the vocabulary related to Present Perfect</p>
+
+<div class="top">
+
+<div class="card">
+<h3>Points</h3>
+<div class="score" id="points">0</div>
+</div>
+
+<div class="card">
+<h3>Incorrect Letters</h3>
+<div class="score" id="errors">0</div>
+</div>
+
+<div class="card">
+<h3>Words</h3>
+<div class="score">10</div>
+</div>
+
+</div>
+
+<div class="game">
+
+<div class="clues">
+
+<h2>📝 Clues</h2>
+
+<ol>
+<li>Auxiliary used with I, You, We, They.</li>
+<li>Auxiliary used with He, She, It.</li>
+<li>Past participle of "be".</li>
+<li>Past participle of "go".</li>
+<li>Past participle of "see".</li>
+<li>Past participle of "do".</li>
+<li>Past participle of "write".</li>
+<li>Past participle of "eat".</li>
+<li>Past participle of "speak".</li>
+<li>Completed an action.</li>
+</ol>
+
+</div>
+
+<div class="words">
+
+<div class="wordRow">
+<label>1</label>
+<input id="w1">
+</div>
+
+<div class="wordRow">
+<label>2</label>
+<input id="w2">
+</div>
+
+<div class="wordRow">
+<label>3</label>
+<input id="w3">
+</div>
+
+<div class="wordRow">
+<label>4</label>
+<input id="w4">
+</div>
+
+<div class="wordRow">
+<label>5</label>
+<input id="w5">
+</div>
+
+<div class="wordRow">
+<label>6</label>
+<input id="w6">
+</div>
+
+<div class="wordRow">
+<label>7</label>
+<input id="w7">
+</div>
+
+<div class="wordRow">
+<label>8</label>
+<input id="w8">
+</div>
+
+<div class="wordRow">
+<label>9</label>
+<input id="w9">
+</div>
+
+<div class="wordRow">
+<label>10</label>
+<input id="w10">
+</div>
+
+</div>
+
+</div>
+
+<button id="checkBtn" onclick="checkAnswers()">
+Verify Crossword
+</button>
+
+<div id="result" class="result"></div>
+
+<div class="footer">
+Present Perfect Vocabulary Practice
+</div>
+
+</div>
+
+<script>
+
+const answers=[
+"HAVE",
+"HAS",
+"BEEN",
+"GONE",
+"SEEN",
+"DONE",
+"WRITTEN",
+"EATEN",
+"SPOKEN",
+"FINISHED"
+];
+
+let finished=false;
+
+function checkAnswers(){
+
+if(finished) return;
+
+let points=0;
+let incorrectLetters=0;
+
+for(let i=1;i<=10;i++){
+
+let user=document
+.getElementById("w"+i)
+.value
+.toUpperCase()
+.trim();
+
+let correct=answers[i-1];
+
+if(user===correct){
+
+points+=10;
+
+document.getElementById("w"+i)
+.style.background="#86efac";
+
+}else{
+
+document.getElementById("w"+i)
+.style.background="#fca5a5";
+
+let max=Math.max(user.length,correct.length);
+
+for(let j=0;j<max;j++){
+
+if(user[j]!==correct[j]){
+incorrectLetters++;
+}
+
+}
+}
+
+}
+
+document.getElementById("points")
+.textContent=points;
+
+document.getElementById("errors")
+.textContent=incorrectLetters;
+
+let result=document.getElementById("result");
+
+result.innerHTML=
+"<div class='correct'>🏆 Crossword Completed!</div><br>"+
+"Final Score: <b>"+points+"</b> points<br>"+
+"Incorrect Letters: <b>"+incorrectLetters+
+"</b><br><br>"+
+"Tie-break criterion: fewer incorrect letters.";
+
+finished=true;
+
+document.getElementById("checkBtn").disabled=true;
+
+let inputs=document.querySelectorAll("input");
+
+inputs.forEach(input=>{
+input.disabled=true;
+});
+
+}
+
+</script>
+
+</body>
+</html>
